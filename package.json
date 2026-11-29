@@ -43,7 +43,7 @@
   },
   "type": "module",
   "description": "虾米跨境 · 把跨境电商的账算清楚：利润、定价、广告、计费重、到岸成本",
-  "license": "AGPL-3.0-or-later",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/cherler/xiamimate-crossborder.git"

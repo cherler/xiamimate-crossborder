@@ -46,4 +46,4 @@ XM_SITE=http://localhost:3000 npm run dev --workspace extension
 
 ## 源码来源
 
-解析器与回归夹具来自作者维护的 `xiamimate-extension`，基线提交 `9e10f28`（0.2.13）。此目录从 0.3.0 起随虾米跨境发布，改用本地文件交接。旧账号连接与服务端导入流程不在本版中启用。许可沿用本仓库的 [AGPL-3.0](../LICENSE)。
+解析器与回归夹具来自作者维护的 `xiamimate-extension`，基线提交 `9e10f28`（0.2.13）。此目录从 0.3.0 起随虾米跨境发布，改用本地文件交接。旧账号连接与服务端导入流程不在本版中启用。当前版本的原创代码采用本仓库的 [PolyForm Noncommercial 1.0.0](../LICENSE)，商业使用需另行授权；历史版本与第三方范围见 [许可说明](../LICENSING.md)。
