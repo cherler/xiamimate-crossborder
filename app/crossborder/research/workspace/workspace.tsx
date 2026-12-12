@@ -65,7 +65,7 @@ export function ResearchWorkspace() {
         <button type="button" onClick={() => setAi(null)}>收起分析</button>
       </> : <>
         <p>可以粘贴一段资料，也可以带入所选商品的评论。核对文字后点「提问」才会发送。</p>
-        <div className="local-actions"><button type="button" onClick={reviewWithAI}>打开 AI 研究助手</button></div>
+        <div className="local-actions"><button type="button" disabled={!store} onClick={reviewWithAI}>打开 AI 研究助手</button></div>
       </>}
     </section>
     {!product ? <section className="local-panel"><h2>先准备一份商品档案</h2><div className="local-actions"><SiteLink href="/extension/import/">导入插件采集文件</SiteLink><SiteLink href="/crossborder/my/">建立商品档案</SiteLink></div></section> : <>
