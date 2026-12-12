@@ -87,6 +87,17 @@ try {
     "crossborder/research/sample/?type=full",
     "crossborder/research/sample/?type=tiktok",
   ];
+  // All shortcuts must be ordinary links even before React is ready.
+  const staticPage = await browser.newPage();
+  await staticPage.setJavaScriptEnabled(false);
+  await staticPage.goto(origin + BASE + "/", { waitUntil: "domcontentloaded" });
+  assert.equal((await staticPage.$$(".cb-flow a[href]")).length, 4);
+  await Promise.all([
+    staticPage.waitForNavigation({ waitUntil: "domcontentloaded" }),
+    staticPage.click('.cb-flow a[href$="/extension/import/"]'),
+  ]);
+  assert.equal(new URL(staticPage.url()).pathname, BASE + "/extension/import/");
+  await staticPage.close();
   for (const route of routes) {
     console.log("Checking " + route);
     await go(route);
@@ -94,10 +105,13 @@ try {
     assert.ok(body.length > 100, route);
     if (route === "") {
       assert.doesNotMatch(body, /上传交给 AI|未接入/);
-      assert.ok(await page.$('a[href$="/research/workspace/#research-ai"]'));
-      await button("导入商品或评论");
-      assert.equal((await page.$$("dialog[open] a")).length, 3);
-      await page.keyboard.press("Escape");
+      const shortcuts = await page.$$eval(".cb-flow a", links => links.map(a => a.getAttribute("href")));
+      assert.deepEqual(shortcuts, [
+        "/extension/import/",
+        "/crossborder/workbench/voice-insight/",
+        "/crossborder/research/workspace/#research-ai",
+        "/crossborder/tools/profit-calculator/",
+      ].map(path => BASE + path));
     }
     if (route === "crossborder/research/workspace/") {
       assert.ok(await page.$("#research-ai button"));

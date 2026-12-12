@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -9,7 +9,6 @@ import {
   Puzzle,
   Search,
   Telescope,
-  X,
 } from "lucide-react";
 import { SiteFooter, SiteHeader } from "../site-chrome";
 import { SiteLink } from "../site-link";
@@ -91,7 +90,6 @@ function ResearchRail() {
 
 export function CrossborderCenter() {
   const [query, setQuery] = useState("");
-  const importHelp = useRef<HTMLDialogElement>(null);
   const q = query.trim().toLowerCase();
   const ref = parseListingRef(query.trim());
   const tools = CROSSBORDER_TOOLS.filter(
@@ -145,22 +143,20 @@ export function CrossborderCenter() {
             {ref ? "建档 →" : "搜索"}
           </button>
         </div>
-        <div className="cb-flow" aria-label="常用操作">
-          <button
-            type="button"
-            className="cb-flow-shot"
-            aria-haspopup="dialog"
-            onClick={() => importHelp.current?.showModal()}
-          >
-            <FileText size={14} /> 导入商品或评论
-          </button>
-          <SiteLink className="cb-flow-shot" href="/crossborder/research/workspace/#research-ai">
+        <nav className="cb-flow" aria-label="常用操作">
+          <SiteLink href="/extension/import/">
+            <Package size={14} /> 导入商品
+          </SiteLink>
+          <SiteLink href="/crossborder/workbench/voice-insight/">
+            <FileText size={14} /> 上传评论 CSV
+          </SiteLink>
+          <SiteLink href="/crossborder/research/workspace/#research-ai">
             <Telescope size={14} /> AI 分析资料
           </SiteLink>
-          <SiteLink className="cb-flow-shot" href="/crossborder/tools/profit-calculator/">
+          <SiteLink href="/crossborder/tools/profit-calculator/">
             <Gauge size={14} /> 算利润
           </SiteLink>
-        </div>
+        </nav>
       </section>
       <div className="cb-board">
         <div className="cb-main">
@@ -295,20 +291,6 @@ export function CrossborderCenter() {
           </div>
         </aside>
       </div>
-      <dialog ref={importHelp} className="home-import-dialog" aria-labelledby="home-import-title">
-        <div className="home-import-head">
-          <h2 id="home-import-title">商品资料导入</h2>
-          <button type="button" aria-label="关闭资料导入说明" onClick={() => importHelp.current?.close()}>
-            <X size={18} />
-          </button>
-        </div>
-        <p className="local-note">用插件采集文件建立商品档案，或上传评论 CSV 查看常见反馈。已有报价可以直接算利润。</p>
-        <div className="local-actions">
-          <SiteLink href="/crossborder/workbench/voice-insight/">上传评论 CSV</SiteLink>
-          <SiteLink href="/extension/import/">导入插件采集文件</SiteLink>
-          <SiteLink href="/crossborder/tools/profit-calculator/">手动填写报价参数</SiteLink>
-        </div>
-      </dialog>
       <SiteFooter />
     </main>
   );
