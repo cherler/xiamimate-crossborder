@@ -157,7 +157,7 @@ export default function ResearchHub() {
         <details className="rv2-bound">
           <summary><AlertTriangle size={14} /> 当前能做什么？自动研究与样例有什么区别？</summary>
           <p>当前可导入采集资料、查看评论原文、按关键词统计主题、对比商品档案，并补充来源与判断。底稿按固定结构整理，<b>结论由你填写</b>，可保存到商品档案或导出。</p>
-          <p>主站的商品识别、公开网页扫描、联网检索、AI 报告生成与任务续跑需要在线服务，当前站点<b>尚未接入</b>。完整报告样例使用演示数据，本地底稿不会自动生成样例中的 AI 分析与图表。</p>
+          <p>进入「我的研究资料」，可以请 AI 分析选中的评论和摘录。公开网页扫描、联网检索和完整研究报告仍为演示，报告样例使用演示数据。</p>
           <p>评论只覆盖你实际采集或导入的样本；平台摘要、用户提供的来源和经营假设会分别标注，不能据此推断完整市场或真实销量。</p>
           <div className="ext-actions">
             <SiteLink className="rc-start" href="/extension/">安装采集助手 →</SiteLink>

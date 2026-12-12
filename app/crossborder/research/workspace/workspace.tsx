@@ -23,6 +23,18 @@ export function ResearchWorkspace() {
   const products = store?.products ?? [];
   const product = products.find(p => p.id === store?.currentId) ?? products[0] ?? null;
   const rival = products.find(p => p.id === rivalId && p.id !== product?.id);
+  const [ai, setAi] = useState<{ scope: string; title: string; material: string; question: string } | null>(null);
+  const aiScope = [mode, product?.id, rival?.id].join("/");
+  function reviewWithAI() {
+    const sources = [product, ...(mode !== "voice" && rival ? [rival] : [])].flatMap(p => {
+      if (!p) return [];
+      const reviews = collectedReviews(p);
+      return [p.name + " · " + p.marketplace + "（当前取前 " + Math.min(5, reviews.length) + " 条评论）",
+        ...reviews.slice(0, 5).map((r, i) => "[" + (i + 1) + "] " + [r.title, r.text].filter(Boolean).join(" — "))];
+    });
+    setAi({ scope: aiScope, title: product?.name || "跨境运营 · 研究资料",
+      material: [...sources, evidence].filter(Boolean).join("\n"), question });
+  }
   const inputSignature = JSON.stringify([product?.id, mode, rival?.id, question, evidence, conclusion, actions, topics,
     product?.platform, product?.finance, product ? captureBundles(product) : [], rival?.platform, rival ? captureBundles(rival) : []]);
   const stale = !!report && signature !== inputSignature;
@@ -42,8 +54,20 @@ export function ResearchWorkspace() {
   return <main className="app-shell"><SiteHeader /><section className="tool-page research-notes">
     <SiteLink className="tool-breadcrumb" href="/crossborder/research/">← 深度研究</SiteLink>
     <div className="tool-page-head"><div><span>CROSSBORDER / RESEARCH NOTES</span><h1>我的研究资料</h1></div></div>
-    <p className="local-note">本地整理，不自动联网或调用 AI。选择已有商品，将采集样本与补充证据整理成底稿；判断由你填写。</p>
+    <p className="local-note">选择商品整理本地底稿，或把评论和摘录交给 AI 分析。</p>
     <ProductSwitcher />
+    <section className="local-panel"><h2>AI 分析资料</h2>
+      {ai?.scope === aiScope ? <>
+        <iframe title="跨境运营 AI 研究助手" src="https://api.xiamimate.com/api/llm/crossborder/panel"
+          referrerPolicy="no-referrer" style={{ width: "100%", height: "min(550px, 75vh)", border: 0 }}
+          onLoad={e => e.currentTarget.contentWindow?.postMessage({ type: "xiamimate:context", project: "crossborder",
+            title: ai.title, material: ai.material, question: ai.question }, "https://api.xiamimate.com")} />
+        <button type="button" onClick={() => setAi(null)}>收起分析</button>
+      </> : <>
+        <p>可以粘贴一段资料，也可以带入所选商品的评论。核对文字后点「提问」才会发送。</p>
+        <div className="local-actions"><button type="button" onClick={reviewWithAI}>打开 AI 研究助手</button></div>
+      </>}
+    </section>
     {!product ? <section className="local-panel"><h2>先准备一份商品档案</h2><div className="local-actions"><SiteLink href="/extension/import/">导入插件采集文件</SiteLink><SiteLink href="/crossborder/my/">建立商品档案</SiteLink></div></section> : <>
       <section className="local-panel"><h2>研究对象：{product.name || "未命名商品"}</h2><p>已采集 {captureBundles(product).length} 批资料，去重后 {collectedReviews(product).length} 条评论。</p>
         <div className="local-actions"><SiteLink href="/extension/import/">补充采集资料</SiteLink><SiteLink href="/crossborder/workbench/voice-insight/">查看评论统计与原文</SiteLink><SiteLink href="/crossborder/assess/">核对经营测算</SiteLink></div>

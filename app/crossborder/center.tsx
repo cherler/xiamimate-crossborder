@@ -56,7 +56,7 @@ function ResearchRail() {
         <Telescope size={13} /> 深度研究
       </h2>
       <p className="rr-pitch">
-        整理采集的商品、评论与补充资料，保留来源，形成研究底稿。自动联网与 AI 生成尚未接入。
+        整理商品和评论，形成研究底稿。打开 AI 研究助手，可分析选中的资料。
       </p>
       {LOCAL_RESEARCH_TYPES.map((r, i) => (
         <div className="rr-tier" key={r.id}>
