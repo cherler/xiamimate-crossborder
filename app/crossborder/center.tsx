@@ -5,7 +5,6 @@ import {
   BookOpen,
   FileText,
   Gauge,
-  ImagePlus,
   Package,
   Puzzle,
   Search,
@@ -146,24 +145,21 @@ export function CrossborderCenter() {
             {ref ? "建档 →" : "搜索"}
           </button>
         </div>
-        <div className="cb-flow" aria-label="每个工具怎么用">
+        <div className="cb-flow" aria-label="常用操作">
           <button
             type="button"
             className="cb-flow-shot"
             aria-haspopup="dialog"
             onClick={() => importHelp.current?.showModal()}
           >
-            <ImagePlus size={12} /> 有截图 / 表格？上传交给 AI 读取 →
-            <small className="cb-flow-status">未接入</small>
+            <FileText size={14} /> 导入商品或评论
           </button>
-          <span className="cb-flow-div" aria-hidden="true" />
-          <span className="cb-fs"><b>料</b> 贴报价 / 截图</span>
-          <span className="cb-ar" aria-hidden="true">→</span>
-          <span className="cb-fs"><b>AI 读取</b> 带原文</span>
-          <span className="cb-ar" aria-hidden="true">→</span>
-          <span className="cb-fs"><b>你确认</b> 未确认不进</span>
-          <span className="cb-ar" aria-hidden="true">→</span>
-          <span className="cb-fs"><b>固定公式算</b> 可核对</span>
+          <SiteLink className="cb-flow-shot" href="/crossborder/research/workspace/#research-ai">
+            <Telescope size={14} /> AI 分析资料
+          </SiteLink>
+          <SiteLink className="cb-flow-shot" href="/crossborder/tools/profit-calculator/">
+            <Gauge size={14} /> 算利润
+          </SiteLink>
         </div>
       </section>
       <div className="cb-board">
@@ -306,7 +302,7 @@ export function CrossborderCenter() {
             <X size={18} />
           </button>
         </div>
-        <p className="local-note">截图与报价的 AI 读取尚未接入。当前可以导入评论表格、插件采集文件，或手动核对报价后填入计算器。</p>
+        <p className="local-note">用插件采集文件建立商品档案，或上传评论 CSV 查看常见反馈。已有报价可以直接算利润。</p>
         <div className="local-actions">
           <SiteLink href="/crossborder/workbench/voice-insight/">上传评论 CSV</SiteLink>
           <SiteLink href="/extension/import/">导入插件采集文件</SiteLink>

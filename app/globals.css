@@ -4190,6 +4190,8 @@ a.contact-card:hover{border-color:rgba(12,148,136,.4);background:var(--surface-c
 
 /* 截图上传在前(过稿要求):做成有边框的浅底 chip,比纯灰文字更像入口 */
 .cb-flow{margin:13px auto 2px}
+#research-ai{scroll-margin-top:88px}
+.cb-flow a.cb-flow-shot{text-decoration:none}
 .cb-flow-shot{border:1px solid rgba(12,148,136,.28);background:var(--surface-card);display:inline-flex;align-items:center;gap:5px;
   font-size:12px;color:var(--cyan-deep);cursor:pointer;padding:7px 12px;border-radius:9px}
 .cb-flow-shot:hover:not(:disabled){background:rgba(12,148,136,.07);border-color:rgba(12,148,136,.45)}

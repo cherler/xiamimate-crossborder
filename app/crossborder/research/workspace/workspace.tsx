@@ -56,7 +56,7 @@ export function ResearchWorkspace() {
     <div className="tool-page-head"><div><span>CROSSBORDER / RESEARCH NOTES</span><h1>我的研究资料</h1></div></div>
     <p className="local-note">选择商品整理本地底稿，或把评论和摘录交给 AI 分析。</p>
     <ProductSwitcher />
-    <section className="local-panel"><h2>AI 分析资料</h2>
+    <section id="research-ai" className="local-panel"><h2>AI 分析资料</h2>
       {ai?.scope === aiScope ? <>
         <iframe title="跨境运营 AI 研究助手" src="https://api.xiamimate.com/api/llm/crossborder/panel"
           referrerPolicy="no-referrer" style={{ width: "100%", height: "min(550px, 75vh)", border: 0 }}

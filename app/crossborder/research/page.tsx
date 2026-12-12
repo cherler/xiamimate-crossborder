@@ -96,7 +96,7 @@ export default function ResearchHub() {
             </div>
             <div className="rv2-trust">
               <span><Check size={13} /> 本地资料整理可用</span>
-              <span><AlertTriangle size={13} /> AI 联网研究尚未接入</span>
+              <span><FileText size={13} /> AI 分析自备资料</span>
             </div>
           </div>
           <SiteLink href="/crossborder/research/sample/" className="rv2-preview-link" aria-label="查看完整样例报告（演示数据）">

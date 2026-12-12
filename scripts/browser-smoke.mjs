@@ -92,6 +92,17 @@ try {
     await go(route);
     const body = await page.$eval("body", (e) => e.innerText);
     assert.ok(body.length > 100, route);
+    if (route === "") {
+      assert.doesNotMatch(body, /上传交给 AI|未接入/);
+      assert.ok(await page.$('a[href$="/research/workspace/#research-ai"]'));
+      await button("导入商品或评论");
+      assert.equal((await page.$$("dialog[open] a")).length, 3);
+      await page.keyboard.press("Escape");
+    }
+    if (route === "crossborder/research/workspace/") {
+      assert.ok(await page.$("#research-ai button"));
+      assert.match(body, /打开 AI 研究助手/);
+    }
     assert.ok(
       !/登录后云端|账户中心|消耗.{0,12}积分|智能读取 · 即将上线|充值/.test(
         body,
